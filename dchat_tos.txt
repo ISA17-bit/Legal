@@ -1,0 +1,130 @@
+-D-CHAT — Terms of Service-
+
+Effective date: 20 December 2026
+
+Website: https://dchat-app.github.io/-/
+Developer: isa17
+Contact: d.chat2345@gmail.com
+
+-1. Introduction-
+
+Welcome to D-CHAT.
+
+D-CHAT is a private messaging platform independently developed and operated by isa17.
+
+These Terms of Service govern your access to and use of D-CHAT.
+
+By accessing or using the platform, you agree to these terms. If you do not agree, please discontinue using D-CHAT.
+
+-2. About D-CHAT-
+
+D-CHAT allows registered users to connect with friends and exchange private messages.
+
+The platform is currently experimental and intended for friends and invited users rather than general public use.
+
+Features and functionality may change as development continues.
+
+-3. User Accounts-
+
+To use D-CHAT, you must create an account using a username and password.
+
+You are responsible for:
+
+- Keeping your login credentials confidential.
+- Maintaining control of your account.
+- Not attempting to access another user's account.
+- Choosing a username that does not impersonate another person.
+- Contacting me if you become aware of unauthorised access to your account.
+
+You should avoid reusing passwords from other websites or services.
+
+-4. Acceptable Use-
+
+You agree to use D-CHAT responsibly.
+
+You must not use the platform to:
+
+- Harass, threaten or impersonate other users.
+- Send unlawful, abusive or malicious content.
+- Violate another person's privacy.
+- Access accounts or information without permission.
+- Disrupt or interfere with the platform.
+- Distribute malicious software or harmful links.
+- Engage in activities that violate applicable laws.
+
+-5. Messages and User Content-
+
+You are responsible for the messages and other content you send through D-CHAT.
+
+You should only communicate with people you are comfortable interacting with.
+
+Messages are processed and stored to provide messaging functionality.
+
+D-CHAT should not be treated as a guaranteed secure messaging service. Avoid sharing passwords, financial information or other highly sensitive information.
+
+-6. Service Availability-
+
+I aim to maintain D-CHAT and keep its features operational.
+
+However, uninterrupted availability is not guaranteed. The platform may experience maintenance, technical problems, interruptions or changes.
+
+-7. Changes and Discontinuation-
+
+As an independently operated project, D-CHAT may be updated, modified, restricted or discontinued.
+
+I may make changes to the platform when necessary.
+
+-8. Account Restrictions-
+
+I may restrict or suspend access to accounts involved in activities that violate these Terms or threaten the security, stability or proper operation of D-CHAT.
+
+-9. Account Deletion-
+
+D-CHAT does not currently provide an automatic account-deletion feature.
+
+If you wish to request account or data removal, contact me at:
+
+d.chat2345@gmail.com
+
+Requests will be reviewed in accordance with applicable law and the technical capabilities of the platform.
+
+-10. Third-Party Services-
+
+D-CHAT relies on third-party services, including Cloudflare, Pusher and GitHub Pages.
+
+These services are subject to their own terms, policies and availability.
+
+-11. Intellectual Property-
+
+Unless otherwise stated, the original D-CHAT design, branding, website content and code belong to their respective owners.
+
+You may not copy, redistribute or claim ownership of these materials without permission.
+
+-12. Disclaimer-
+
+D-CHAT is provided on an as-available basis.
+
+I make efforts to maintain and improve the platform, but cannot guarantee that it will always be available, error-free or suitable for every purpose.
+
+-13. Limitation of Liability-
+
+To the extent permitted by applicable law, I am not responsible for losses resulting from service interruptions, technical failures or circumstances beyond my reasonable control.
+
+Nothing in these Terms excludes or limits liability where doing so would be prohibited by applicable law.
+
+-14. Changes to These Terms-
+
+I may update these Terms of Service as D-CHAT develops.
+
+Updated versions will be published on the website with a revised effective date.
+
+-15. Applicable Law-
+
+These Terms are governed by the applicable laws of the Republic of Kosovo.
+
+Any disputes will be handled in accordance with applicable law.
+
+-16. Contact Information-
+
+Developer: isa17
+Email: d

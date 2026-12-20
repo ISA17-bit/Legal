@@ -126,10 +126,28 @@ function escapeHTML(text) {
 }
 
 function formatInline(text) {
-    return escapeHTML(text).replace(
+    let safe = escapeHTML(text);
+
+    // Convert URLs into clickable links
+    safe = safe.replace(
+        /https?:\/\/[^\s<]+/g,
+        url => {
+            const cleanURL = url.replace(/[.,!?;:)\]]+$/, "");
+            const ending = url.slice(cleanURL.length);
+
+            return '<a href="' + cleanURL +
+                '" target="_blank" rel="noopener noreferrer">' +
+                cleanURL + '</a>' + ending;
+        }
+    );
+
+    // Preserve bold formatting
+    safe = safe.replace(
         /-(\S(?:.*?\S)?)-/g,
         "<strong>$1</strong>"
     );
+
+    return safe;
 }
 
 function formatDocument(text) {

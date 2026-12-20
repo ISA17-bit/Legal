@@ -15,25 +15,42 @@
 body {
     margin: 0;
     padding: 35px 22px;
-    background: #ffffff;
-    color: #111111;
+    background: #fff;
+    color: #111;
     font-family: Arial, Helvetica, sans-serif;
-    line-height: 1.6;
+    font-size: 16px;
+    line-height: 1.75;
 }
 
 main {
-    max-width: 750px;
+    width: 100%;
+    max-width: 850px;
     margin: 0 auto;
 }
 
 h1 {
-    font-size: 32px;
-    margin: 0 0 8px;
+    font-size: 30px;
+    line-height: 1.3;
+    margin: 0 0 24px;
 }
 
-.intro {
-    color: #555;
-    margin-bottom: 35px;
+h2 {
+    font-size: 21px;
+    line-height: 1.4;
+    margin: 32px 0 12px;
+}
+
+p {
+    margin: 0 0 16px;
+}
+
+ul {
+    margin: 8px 0 18px;
+    padding-left: 25px;
+}
+
+li {
+    margin-bottom: 5px;
 }
 
 .project {
@@ -42,7 +59,6 @@ h1 {
 }
 
 .project h2 {
-    font-size: 21px;
     margin: 0 0 12px;
 }
 
@@ -56,58 +72,206 @@ a {
     color: #111;
     text-decoration: underline;
     text-underline-offset: 4px;
-    font-size: 15px;
 }
 
 a:hover {
     color: #555;
 }
 
-@media(max-width: 600px) {
+.intro {
+    color: #555;
+    margin-bottom: 35px;
+}
+
+@media(max-width:600px) {
     body {
         padding: 25px 20px;
+        font-size: 15px;
     }
 
     h1 {
-        font-size: 27px;
+        font-size: 25px;
+    }
+
+    h2 {
+        font-size: 19px;
     }
 }
 </style>
 </head>
 
 <body>
-<main>
+<main id="app"></main>
 
-<h1>Legal Documents</h1>
+<script>
+const BASE = "/Legal/";
 
-<p class="intro">
-    Terms of Service and Privacy Policies for my projects.
-</p>
+const allowedFiles = [
+    "dchat_tos",
+    "dchat_privacy",
+    "nova_tos",
+    "nova_privacy",
+    "ifym_tos",
+    "ifym_privacy"
+];
 
-<section class="project">
-    <h2>D-CHAT</h2>
-    <div class="links">
-        <a href="./view.html?file=dchat_tos">Terms of Service</a>
-        <a href="./view.html?file=dchat_privacy">Privacy Policy</a>
-    </div>
-</section>
+function escapeHTML(text) {
+    return text.replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
 
-<section class="project">
-    <h2>Nova AI</h2>
-    <div class="links">
-        <a href="./view.html?file=nova_tos">Terms of Service</a>
-        <a href="./view.html?file=nova_privacy">Privacy Policy</a>
-    </div>
-</section>
+function formatInline(text) {
+    return escapeHTML(text).replace(
+        /-(\S(?:.*?\S)?)-/g,
+        "<strong>$1</strong>"
+    );
+}
 
-<section class="project">
-    <h2>If You Miss Me</h2>
-    <div class="links">
-        <a href="./view.html?file=ifym_tos">Terms of Service</a>
-        <a href="./view.html?file=ifym_privacy">Privacy Policy</a>
-    </div>
-</section>
+function formatDocument(text) {
+    const lines = text.replace(/\r/g, "").split("\n");
 
-</main>
+    let html = "";
+    let paragraph = [];
+    let inList = false;
+    let firstHeading = true;
+
+    function closeParagraph() {
+        if (paragraph.length) {
+            html += "<p>" +
+                paragraph.map(formatInline).join("<br>") +
+                "</p>";
+            paragraph = [];
+        }
+    }
+
+    function closeList() {
+        if (inList) {
+            html += "</ul>";
+            inList = false;
+        }
+    }
+
+    for (const rawLine of lines) {
+        const line = rawLine.trim();
+
+        if (!line) {
+            closeParagraph();
+            closeList();
+            continue;
+        }
+
+        const heading = line.match(/^-(\S(?:.*\S)?)-$/);
+
+        if (heading) {
+            closeParagraph();
+            closeList();
+
+            if (firstHeading) {
+                html += "<h1>" + formatInline(heading[1]) + "</h1>";
+                firstHeading = false;
+            } else {
+                html += "<h2>" + formatInline(heading[1]) + "</h2>";
+            }
+
+            continue;
+        }
+
+        if (line.startsWith("- ")) {
+            closeParagraph();
+
+            if (!inList) {
+                html += "<ul>";
+                inList = true;
+            }
+
+            html += "<li>" + formatInline(line.slice(2)) + "</li>";
+            continue;
+        }
+
+        closeList();
+        paragraph.push(line);
+    }
+
+    closeParagraph();
+    closeList();
+
+    return html;
+}
+
+function showHomepage() {
+    document.title = "Legal Documents";
+
+    document.getElementById("app").innerHTML = `
+        <h1>Legal Documents</h1>
+
+        <p class="intro">
+            Terms of Service and Privacy Policies for my projects.
+        </p>
+
+        <section class="project">
+            <h2>D-CHAT</h2>
+            <div class="links">
+                <a href="?file=dchat_tos">Terms of Service</a>
+                <a href="?file=dchat_privacy">Privacy Policy</a>
+            </div>
+        </section>
+
+        <section class="project">
+            <h2>Nova AI</h2>
+            <div class="links">
+                <a href="?file=nova_tos">Terms of Service</a>
+                <a href="?file=nova_privacy">Privacy Policy</a>
+            </div>
+        </section>
+
+        <section class="project">
+            <h2>If You Miss Me</h2>
+            <div class="links">
+                <a href="?file=ifym_tos">Terms of Service</a>
+                <a href="?file=ifym_privacy">Privacy Policy</a>
+            </div>
+        </section>
+    `;
+}
+
+async function showDocument(file) {
+    if (!allowedFiles.includes(file)) {
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            BASE + file + ".txt"
+        );
+
+        if (!response.ok) {
+            return;
+        }
+
+        const text = await response.text();
+
+        document.title = "Legal Document";
+
+        document.getElementById("app").innerHTML =
+            formatDocument(text);
+
+    } catch (error) {
+        console.error("Document loading failed:", error);
+    }
+}
+
+const selectedFile = new URLSearchParams(location.search).get("file");
+
+if (selectedFile) {
+    showDocument(selectedFile);
+} else {
+    showHomepage();
+}
+</script>
 </body>
 </html>

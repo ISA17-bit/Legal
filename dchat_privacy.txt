@@ -1,0 +1,118 @@
+-D-CHAT — Privacy Policy-
+
+Effective date: 20 December 2026
+
+Website: https://dchat-app.github.io/-/
+Developer: isa17
+Contact: d.chat2345@gmail.com
+
+-1. Introduction-
+
+Welcome to D-CHAT.
+
+I am an independent developer operating D-CHAT under the name isa17.
+
+D-CHAT is a private messaging platform intended for friends and invited users.
+
+This Privacy Policy explains what information is collected, how it is used, how it is stored and which third-party services are involved.
+
+D-CHAT is currently an experimental project and is not intended for general public use.
+
+-2. Information I Collect-
+
+When you register for or use D-CHAT, the following information may be collected and processed:
+
+- Username: The username you choose when creating your account.
+- Account information: An identifier associated with your account and information required for login.
+- Friend information: Friend requests, accepted friendships and related account identifiers.
+- Messages: Messages you send and receive, including sender and recipient information and timestamps.
+- Preferences: Certain settings, such as your selected theme, may be stored in your browser.
+
+D-CHAT currently requires a username and password for registration. It does not require an email address or phone number to create an account.
+
+-3. How I Use Your Information-
+
+I use collected information to:
+
+- Create and manage user accounts.
+- Authenticate users.
+- Enable friend requests and connections.
+- Deliver and retrieve messages.
+- Maintain the functionality of D-CHAT.
+- Identify and resolve technical issues.
+
+-4. Data Storage and Retention-
+
+Account information, friendship information and messages are stored using the services that support D-CHAT.
+
+Certain preferences and account-related information may also be stored locally in your browser.
+
+Messages are stored on the server to support messaging functionality. They may remain stored after they have been sent or received.
+
+I do not currently provide a defined automatic message-retention period.
+
+-5. Third-Party Services-
+
+D-CHAT relies on third-party providers to operate:
+
+- Cloudflare: Provides backend infrastructure and data storage.
+- Pusher: Supports real-time message delivery.
+- GitHub Pages: Hosts the D-CHAT website.
+
+Information may be processed by these providers as necessary to provide the website's functionality.
+
+These providers operate under their own terms and privacy policies.
+
+-6. Cookies and Local Storage-
+
+D-CHAT uses browser local storage to remember certain information, including account identifiers and theme preferences.
+
+To my knowledge, the current implementation does not intentionally use advertising or analytics cookies.
+
+Local storage is different from cookies, although both involve storing information in a user's browser.
+
+-7. Data Sharing-
+
+Information may be processed by the third-party providers mentioned in this policy to operate D-CHAT.
+
+Information may also be disclosed when required by applicable law.
+
+I do not currently operate an advertising or analytics service on D-CHAT.
+
+-8. Data Security-
+
+I take steps to maintain and improve the security of D-CHAT and the information associated with user accounts.
+
+However, D-CHAT is an experimental project, and I cannot guarantee absolute security.
+
+Users should avoid sharing passwords, financial information or other sensitive personal information through the platform.
+
+-9. Account and Data Deletion-
+
+D-CHAT currently does not provide an automatic account-deletion feature.
+
+If you wish to request the removal of your account or associated information, you may contact me at:
+
+d.chat2345@gmail.com
+
+I will review requests in accordance with applicable legal requirements and the capabilities of the available systems.
+
+-10. Children's Privacy-
+
+D-CHAT does not currently specify a separate minimum age requirement.
+
+Users should follow applicable age requirements and obtain parental or guardian guidance where appropriate.
+
+-11. Changes to This Privacy Policy-
+
+I may update this Privacy Policy as D-CHAT develops or its data practices change.
+
+Any updated version will be published on this page with a revised effective date.
+
+-12. Contact Information-
+
+For questions, concerns or privacy-related requests, contact:
+
+Developer: isa17
+Email: d.chat2345@gmail.com
+Website: https://dchat-app.github.io/-/

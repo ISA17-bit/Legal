@@ -176,7 +176,9 @@ async function loadDocument() {
     if (!allowedFiles.includes(file)) return;
 
     try {
-        const response = await fetch("./" + file + ".txt");
+        const response = await fetch(
+            new URL("/Legal/" + file + ".txt", location.origin)
+        );
 
         if (!response.ok) return;
 

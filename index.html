@@ -128,7 +128,6 @@ function escapeHTML(text) {
 function formatInline(text) {
     let safe = escapeHTML(text);
 
-    // Convert URLs into clickable links
     safe = safe.replace(
         /https?:\/\/[^\s<]+/g,
         url => {
@@ -141,9 +140,8 @@ function formatInline(text) {
         }
     );
 
-    // Preserve bold formatting
     safe = safe.replace(
-        /-(\S(?:.*?\S)?)-/g,
+        /\$([^$]+)\$/g,
         "<strong>$1</strong>"
     );
 

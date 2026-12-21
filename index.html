@@ -151,7 +151,10 @@ function formatInline(text) {
 }
 
 function formatDocument(text) {
-    const lines = text.replace(/\r/g, "").split("\n");
+    const lines = text
+        .replace(/\r/g, "")
+        .replace(/[\u200B-\u200D\uFEFF]/g, "")
+        .split("\n");
 
     let html = "";
     let paragraph = [];
@@ -163,6 +166,7 @@ function formatDocument(text) {
             html += "<p>" +
                 paragraph.map(formatInline).join("<br>") +
                 "</p>";
+
             paragraph = [];
         }
     }
@@ -184,17 +188,26 @@ function formatDocument(text) {
         }
 
         // Detect #Heading#
-        const heading = line.match(/^#(.+)#$/);
-
-        if (heading) {
+        if (
+            line.startsWith("#") &&
+            line.endsWith("#") &&
+            line.length > 2
+        ) {
             closeParagraph();
             closeList();
 
+            const headingText = line.slice(1, -1).trim();
+
             if (firstHeading) {
-                html += "<h1>" + formatInline(heading[1]) + "</h1>";
+                html += "<h1>" +
+                    formatInline(headingText) +
+                    "</h1>";
+
                 firstHeading = false;
             } else {
-                html += "<h2>" + formatInline(heading[1]) + "</h2>";
+                html += "<h2>" +
+                    formatInline(headingText) +
+                    "</h2>";
             }
 
             continue;
@@ -209,7 +222,10 @@ function formatDocument(text) {
                 inList = true;
             }
 
-            html += "<li>" + formatInline(line.slice(2)) + "</li>";
+            html += "<li>" +
+                formatInline(line.slice(2)) +
+                "</li>";
+
             continue;
         }
 
@@ -290,7 +306,8 @@ async function showDocument(file) {
     }
 }
 
-const selectedFile = new URLSearchParams(location.search).get("file");
+const selectedFile =
+    new URLSearchParams(location.search).get("file");
 
 if (selectedFile) {
     showDocument(selectedFile);

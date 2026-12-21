@@ -128,6 +128,7 @@ function escapeHTML(text) {
 function formatInline(text) {
     let safe = escapeHTML(text);
 
+    // Convert URLs into clickable links
     safe = safe.replace(
         /https?:\/\/[^\s<]+/g,
         url => {
@@ -140,6 +141,7 @@ function formatInline(text) {
         }
     );
 
+    // Convert $text$ into bold
     safe = safe.replace(
         /\$([^$]+)\$/g,
         "<strong>$1</strong>"
@@ -181,7 +183,8 @@ function formatDocument(text) {
             continue;
         }
 
-        const heading = line.match(/^-(\S(?:.*\S)?)-$/);
+        // Detect #Heading#
+        const heading = line.match(/^#(.+)#$/);
 
         if (heading) {
             closeParagraph();
@@ -197,6 +200,7 @@ function formatDocument(text) {
             continue;
         }
 
+        // Detect bullet points
         if (line.startsWith("- ")) {
             closeParagraph();
 
@@ -266,6 +270,8 @@ async function showDocument(file) {
         );
 
         if (!response.ok) {
+            document.getElementById("app").innerHTML =
+                "<h1>Document not found</h1>";
             return;
         }
 
@@ -278,6 +284,9 @@ async function showDocument(file) {
 
     } catch (error) {
         console.error("Document loading failed:", error);
+
+        document.getElementById("app").innerHTML =
+            "<h1>Unable to load document</h1>";
     }
 }
 
